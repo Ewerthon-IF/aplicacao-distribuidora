@@ -1,0 +1,213 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to bottom right, rgba(0, 0, 0, 0), rgba(12, 7, 6, 0.937)), #cc5500;
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+@supports (-webkit-touch-callout: none) and (max-width: 600px) {
+    body {
+        background: linear-gradient(to bottom right, rgba(0, 0, 0, 0), rgba(12, 7, 6, 0.937)), #cc5500;
+        background-size: 160% 100%;
+        background-attachment: fixed;
+        -webkit-transform: translate3d(0,0,0); 
+        transform: translate3d(0,0,0); 
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+    select {
+        font-size: 1.2rem;
+    }
+}
+
+@supports (-webkit-touch-callout: none) {
+    body {
+        background-attachment: scroll;
+        -webkit-transform: translate3d(0,0,0);
+        transform: translate3d(0,0,0); 
+    }
+}
+
+h1 {
+    text-align: center;
+    margin-top: 2%;
+}
+
+label {
+    display: block;
+    margin: 1% 0 0.5%;
+}
+
+input,
+select,
+button {
+    width: 100%;
+    padding: 1%;
+    margin-bottom: 1%;
+    border: 0.0625rem solid orangered;
+    border-radius: 0.3125rem;
+}
+
+input[type="checkbox"] {
+    accent-color: orangered;
+    width: 15px;
+    height: 15px;
+    margin-left: 10px;
+}
+
+button {
+    background-color: orangered;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: coral;
+}
+
+#resultado,
+#orcamento,
+#pedido {
+    margin-top: 2%;
+    padding: 2%;
+    border: 0.0625rem solid orangered;
+    border-radius: 0.3125rem;
+}
+
+.container {
+    margin: 2% auto;
+    padding: 2%;
+    box-shadow: 0.25rem 0.25rem 0.5rem orangered;
+    border-radius: 0.625rem;
+    max-width: 62.5rem;
+    color: #f4f4f4;
+}
+
+.alerta-copiado {
+    position: fixed;
+    top: 15%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(204, 85, 0, 0.8); 
+    color: white;
+    padding: 1rem;
+    border-radius: 0.625rem; 
+    box-shadow: 0 0 0.9rem white; 
+    z-index: 1000;
+    text-align: center;
+    font-size: 1rem;
+    width: 90%;
+    max-width: 400px;
+}
+
+.erro-mensagem {
+    color: red;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.erro {
+    color: white;
+    background-color: red;
+    font-weight: bold;
+    margin-top: 5px;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+@media (min-width: 600px) {
+
+    input,
+    select{
+        width: 95%;
+    }
+    button {
+        width: 55%;
+    }
+    input[type="checkbox"] {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+@media (min-width: 768px) {
+
+    input,
+    select,
+    button {
+        width: 45%;
+    }
+    input[type="checkbox"] {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+@media (min-width: 992px) {
+
+    input,
+    select,
+    button {
+        width: 35%;
+    }
+    input[type="checkbox"] {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+@media (min-width: 1200px) {
+
+    input,
+    select,
+    button {
+        width: 30%;
+    }
+    input[type="checkbox"] {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    input,
+    select {
+        padding: 2%;
+        width: 95%;
+    }
+    #descontoTelhaValor,
+    #descontoParafusoValor,
+    #descontoFreteValor {
+        width: 95%;
+    }
+    input[type="checkbox"] {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+select#tipoCumeeiraSelect,
+select#corCumeeiraSelect {
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.elemento-oculto {
+    display: none;
+}
+
+.elemento-oculto.ativo {
+    display: block;
+    margin-top: 10px; 
+}
+

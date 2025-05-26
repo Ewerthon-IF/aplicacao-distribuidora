@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabela de Telhas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Tabela de Telhas e Cálculo de Custo</h1>
+        
+        <label for="regionSelect"><strong>Selecione um catálogo:</strong></label>
+        <select id="regionSelect">
+            <option value="" disabled selected>-- Selecione um catálogo --</option>
+            <option value="Catálogo A">Catálogo A (Recife)</option>
+            <option value="Catálogo B">Catálogo B (Paraíba)</option>
+            <option value="Catálogo C">Catálogo C (Rota Interior e RN)</option>
+            <option value="Catálogo D">Catálogo D (Arcoverde)</option>
+            <option value="Retirar na loja">Retirar na loja</option>
+        </select>
+
+        <br><br>
+
+        <label for="routeSelect"><strong>Selecione uma rota:</strong></label>
+        <select id="routeSelect">
+            <option value="" disabled selected>-- Escolha uma rota --</option>
+        </select>
+
+        <br><br>
+
+        <label for="citySelect"><strong>Selecione uma cidade:</strong></label>
+        <select id="citySelect">
+            <option value="" disabled selected>-- Escolha uma cidade --</option>
+        </select>
+
+        <br><br>
+
+        <label for="tipoTelhaSelect"><strong>Selecione o modelo de telha:</strong></label>
+        <select id="tipoTelhaSelect">
+            <option value="" disabled selected>-- Escolha o modelo da telha --</option>
+        </select>
+
+        <br><br>
+
+        <label for="corTelhaSelect"><strong>Selecione a cor da telha:</strong></label>
+        <select id="corTelhaSelect">
+            <option value="" selected disabled>-- Selecione a cor de telha --</option>
+        </select>
+
+        <label for="tipoCumeeiraSelect" class="elemento-oculto"><strong>Selecione o modelo de cumeeira:</strong></label> <br class="elemento-oculto">
+        <select id="tipoCumeeiraSelect" class="elemento-oculto">
+        </select>
+
+        <br>
+
+        <label for="corCumeeiraSelect" class="elemento-oculto"><strong>Selecione a cor da cumeeira:</strong></label>
+        <br class="elemento-oculto">
+        <select id="corCumeeiraSelect" class="elemento-oculto">
+            <option value="" disabled selected>-- Selecione a cor da cumeeira --</option>
+        </select>
+
+        <br>
+
+        <label for="tipoTelhado"><strong>Selecione o tipo de telhado:</strong></label>
+        <select id="tipoTelhado">
+            <option value="" disabled selected>-- Tipo de telhado --</option>
+            <option value="umaAgua" >Uma Água</option>
+            <option value="duasAguas">Duas Águas</option>
+        </select>
+
+        <br><br>
+
+        <label for="largura"><strong>Largura (em metros):</strong></label>
+        <input type="number" id="largura" step="0.01">
+
+        <br><br>
+
+        <label for="comprimento"><strong>Comprimento (em metros):</strong></label>
+        <input type="number" id="comprimento" step="0.01">
+
+        <br><br>
+
+        <label for="quantidadeTelhas"><strong>Quantidade de telhas (opcional):</strong></label>
+        <input type="number" id="quantidadeTelhas" step="1">
+
+        <br><br>
+
+        <label for="quantidadeKitsParafusos"><strong>Quantidade de kits de parafusos (opcional):</strong></label>
+        <input type="number" id="quantidadeKitsParafusos" step="1">
+
+        <br><br>
+
+        <label for="taxaPerda"><strong>Taxa de perda (%):</strong></label>
+        <input type="number" id="taxaPerda" value="10" step="0.01">
+
+        <br><br>
+
+        <label for="inclinacao"><strong>Inclinação (%):</strong></label>
+        <input type="number" id="inclinacao" value="15" step="0.01">
+  
+        <br><br>
+
+        <label for="incluirParafuso"><strong>Incluir kit de parafusos:</strong> <br>
+            <input type="checkbox" id="incluirParafuso" ></label>
+
+        <label for="incluirFrete"><strong>Incluir frete:</strong> <br> 
+            <input type="checkbox" id="incluirFrete" ></label>
+
+        <label for="descontoTelha"><strong>Desconto no preço das telhas (opcional):</strong> <br>
+            <input type="checkbox" id="descontoTelha" ></label>
+        <input type="number" id="descontoTelhaValor" step="0.01" placeholder="Valor do desconto">
+
+        <br><br>
+
+        <label for="descontoParafuso"><strong>Desconto no kit de parafusos (opcional):</strong> <br>
+            <input type="checkbox" id="descontoParafuso"></label>
+        <input type="number" id="descontoParafusoValor" step="0.01" placeholder="Valor do desconto">
+
+        <br><br>
+
+        <label for="descontoFrete"><strong>Desconto no frete (opcional):</strong> <br>
+            <input type="checkbox" id="descontoFrete" ></label>
+        <input type="number" id="descontoFreteValor" step="0.01" placeholder="Valor do desconto">
+
+        <br><br>
+
+        <button id="calcular">Calcular</button>
+
+        <br><br>
+
+        <button id="fazerOrcamento">Fazer Orçamento</button>
+
+        <br><br>
+
+        <button id="fecharPedido">Fechar Pedido</button>
+
+        <br><br>
+
+        <button id="resetar" style="display: none;">Fazer novo pedido</button>
+        
+        <br><br>
+
+        <div id="resultado" style="display: none;"></div>
+
+        <div id="orcamento" style="display: none;"></div>
+
+        <div id="pedido" style="display: none;"></div>
+
+        <br><br>
+
+        <button id="copiarTexto" style="display: none;">Copiar Texto</button>
+
+        <br><br>
+    </div>
+    <script src="index.js"></script>
+</body>
+
+</html>
